@@ -5,9 +5,10 @@
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
-  "scripts": {
+   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
