@@ -3,6 +3,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import ShareDialog from "./ShareDialog";
 
 type Props = {
   id: string;
@@ -52,9 +53,12 @@ export default function Editor({ id, initialTitle, initialContent, role }: Props
     <main className="mx-auto max-w-3xl p-6">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-sm text-blue-600 hover:underline">← All documents</Link>
-        <span className="text-xs text-gray-500">
-          {role === "viewer" ? "View only" : status === "saving" ? "Saving…" : status === "error" ? "Save failed" : "Saved"}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-xs text-gray-500">
+            {role === "viewer" ? "View only" : status === "saving" ? "Saving…" : status === "error" ? "Save failed" : "Saved"}
+          </span>
+          {role === "owner" && <ShareDialog docId={id} />}
+        </div>
       </div>
 
       <input
