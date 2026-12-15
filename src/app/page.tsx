@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
-import { NewDocButton, LogoutButton } from "@/components/DashboardActions";
+import { NewDocButton, ImportButton, LogoutButton } from "@/components/DashboardActions";
 
 export default async function Home() {
   const user = await getCurrentUser();
@@ -19,7 +19,7 @@ export default async function Home() {
   });
 
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <main className="mx-auto w-full max-w-3xl p-8">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Ajaia Docs</h1>
         <div className="flex items-center gap-3">
@@ -28,7 +28,10 @@ export default async function Home() {
         </div>
       </header>
 
-      <div className="mt-6"><NewDocButton /></div>
+      <div className="mt-6 flex flex-wrap items-start gap-3">
+        <NewDocButton />
+        <ImportButton />
+      </div>
 
       <h2 className="mt-8 text-lg font-medium">My documents</h2>
       <ul className="mt-2 divide-y rounded-lg border">
